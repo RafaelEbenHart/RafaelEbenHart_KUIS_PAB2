@@ -1,0 +1,5 @@
+1. Jelaskan alur data dari ApiService hingga tampil di ListView.
+Data di fecth dari baseusrl melalui ApiService
+
+2. Mengapa kita perlu memisahkan list data asli dan list data yang ditampilkan saat melakukan
+filter?
