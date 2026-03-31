@@ -47,20 +47,30 @@ class Products {
   String getShortTitle() =>
       title.length <= 35 ? title : '${title.substring(0, 35)}...';
 
-  factory Products.fromJson(Map<String, dynamic> json) => Products(
-    id: (json['id'] is num
-        ? (json['id'] as num).toInt()
-        : int.tryParse(json['id']?.toString() ?? '') ?? 0),
-    title: json['title']?.toString() ?? '',
-    price: (json['price'] is num
-        ? (json['price'] as num).toDouble()
-        : double.tryParse(json['price']?.toString() ?? '') ?? 0.0),
-    category: json['category']?.toString() ?? '',
-    image: json['image']?.toString() ?? '',
-    rating: json['rating'] is Map<String, dynamic>
-        ? Rating.fromJson(json['rating'] as Map<String, dynamic>)
-        : Rating(rate: 0.0, count: 0),
-  );
+  factory Products.fromJson(Map<String, dynamic> json) {
+    int id = 0;
+    if (json['id'] is num)
+      id = (json['id'] as num).toInt();
+    else if (json['id'] != null)
+      id = int.tryParse(json['id'].toString()) ?? 0;
+
+    double price = 0.0;
+    if (json['price'] is num)
+      price = (json['price'] as num).toDouble();
+    else if (json['price'] != null)
+      price = double.tryParse(json['price'].toString()) ?? 0.0;
+
+    return Products(
+      id: id,
+      title: json['title']?.toString() ?? '',
+      price: price,
+      category: json['category']?.toString() ?? '',
+      image: json['image']?.toString() ?? '',
+      rating: json['rating'] is Map<String, dynamic>
+          ? Rating.fromJson(json['rating'] as Map<String, dynamic>)
+          : Rating(rate: 0.0, count: 0),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'id': id,
